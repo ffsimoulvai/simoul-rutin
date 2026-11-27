@@ -1,0 +1,6 @@
+{
+  "name": "শিমুল ভাই",
+  "description": "দৈনন্দিন রুটিন, অ্যালার্ম ও বাংলা কুইজ অ্যাপ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

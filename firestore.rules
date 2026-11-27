@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidRoutine(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 100 &&
+             data.hour is int &&
+             data.hour >= 0 &&
+             data.hour <= 23 &&
+             data.minute is int &&
+             data.minute >= 0 &&
+             data.minute <= 59 &&
+             data.enabled is bool &&
+             data.category in ['STUDY', 'HEALTH', 'PRAYER', 'WORK', 'OTHER'];
+    }
+
+    function isValidQuizResult(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.category in ['ALL', 'BANGLADESH', 'SCIENCE', 'TECH', 'GENERAL'] &&
+             data.totalQuestions is int &&
+             data.totalQuestions >= 1 &&
+             data.totalQuestions <= 50 &&
+             data.score is int &&
+             data.score >= 0 &&
+             data.score <= data.totalQuestions &&
+             data.bestStreak is int &&
+             data.bestStreak >= 0 &&
+             data.bestStreak <= data.totalQuestions;
+    }
+
+    match /users/{userId}/routines/{routineId} {
+      allow get: if isOwner(userId) && isValidId(routineId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(routineId) &&
+                       incoming().keys().hasAll(['userId', 'title', 'hour', 'minute', 'enabled', 'category', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'title', 'hour', 'minute', 'enabled', 'category', 'createdAt', 'updatedAt']) &&
+                       incoming().userId == userId &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidRoutine(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(routineId) &&
+                       isValidRoutine(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'hour', 'minute', 'enabled', 'category', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(routineId);
+    }
+
+    match /users/{userId}/quiz_results/{resultId} {
+      allow get: if isOwner(userId) && isValidId(resultId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(resultId) &&
+                       incoming().keys().hasAll(['userId', 'category', 'score', 'totalQuestions', 'bestStreak', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'category', 'score', 'totalQuestions', 'bestStreak', 'createdAt']) &&
+                       incoming().userId == userId &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       isValidQuizResult(incoming());
+
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(resultId);
+    }
+  }
+}

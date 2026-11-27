@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "RoutineItem": {
+      "title": "RoutineItem",
+      "description": "A user-created daily routine entry with scheduled alarm time and category.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Routine or alarm label (1 to 100 characters)."
+        },
+        "hour": {
+          "type": "integer",
+          "description": "Alarm hour in 24-hour format (0-23)."
+        },
+        "minute": {
+          "type": "integer",
+          "description": "Alarm minute (0-59)."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the scheduled alarm is currently active."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["STUDY", "HEALTH", "PRAYER", "WORK", "OTHER"],
+          "description": "Routine category tag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "hour", "minute", "enabled", "category", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Completed quiz session summary persisted for user progress tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ALL", "BANGLADESH", "SCIENCE", "TECH", "GENERAL"],
+          "description": "Quiz topic category."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions in the quiz session."
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Longest consecutive correct answer streak in the session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server completion timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "category", "score", "totalQuestions", "bestStreak", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/RoutineItem" },
+      "description": "User-scoped daily routines and alarm schedules."
+    },
+    "/users/{userId}/quiz_results/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "User-scoped completed quiz session records."
+    }
+  }
+}

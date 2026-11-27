@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">শিমুল ভাই</string>
+    <string name="app_subtitle">রুটিন, অ্যালার্ম ও কুইজ অ্যাপ</string>
+    <string name="tab_routine">রুটিন ও অ্যালার্ম</string>
+    <string name="tab_quiz">কুইজ খেলুন</string>
+    <string name="auth_welcome_title">শিমুল ভাই অ্যাপে স্বাগতম</string>
+    <string name="auth_welcome_desc">আপনার দৈনন্দিন রুটিন, স্মার্ট অ্যালার্ম এবং বাংলা কুইজের স্কোর ক্লাউডে নিরাপদে সংরক্ষণ করতে গুগল দিয়ে সাইন ইন করুন।</string>
+    <string name="sign_in_with_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="sign_out">সাইন আউট</string>
+    <string name="routine_title_hint">কাজের নাম লিখুন (যেমন: সকালের পড়া)</string>
+    <string name="routine_pick_time">সময় নির্বাচন করুন</string>
+    <string name="routine_add_button">রুটিন ও অ্যালার্ম যোগ করুন</string>
+    <string name="routine_update_button">রুটিন আপডেট করুন</string>
+    <string name="routine_empty_title">কোনো রুটিন যোগ করা হয়নি</string>
+    <string name="routine_empty_desc">উপরের বক্সে আপনার কাজের নাম ও সময় দিয়ে নতুন রুটিন তৈরি করুন। সময় হলেই অ্যালার্ম বেজে উঠবে!</string>
+    <string name="alarm_popup_title">অ্যালার্ম বাজছে!</string>
+    <string name="alarm_dismiss">বন্ধ করুন</string>
+    <string name="alarm_snooze">৫ মিনিট পর আবার</string>
+    <string name="alarm_test_button">টেস্ট</string>
+    <string name="share_routines">শেয়ার</string>
+    <string name="quiz_next">পরবর্তী প্রশ্ন</string>
+    <string name="quiz_finish">ফলাফল দেখুন</string>
+    <string name="quiz_play_again">আবার খেলুন</string>
+    <string name="quiz_completed_title">অভিনন্দন! কুইজ সম্পন্ন হয়েছে</string>
+    <string name="notification_channel_name">রুটিন ও অ্যালার্ম</string>
+    <string name="notification_channel_desc">দৈনন্দিন রুটিনের সময়সূচী অ্যালার্ম নোটিফিকেশন</string>
+    <string name="error_empty_routine_title">অনুগ্রহ করে কাজের নাম লিখুন</string>
+    <string name="error_generic">কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন</string>
+</resources>
